@@ -1,0 +1,47 @@
+[
+  {
+    "pensamiento": "Necesito conocer la configuración sintética del distrito antes de calcular la estimación solicitada.",
+    "accion": "consultar_configuracion_distrito",
+    "args": {
+      "codigo_distrito": "D01"
+    }
+  },
+  {
+    "pensamiento": "Voy a intentar la estimación con cero kilogramos para comprobar cómo el servidor explica una entrada inválida.",
+    "accion": "estimar_puntos_distritales",
+    "args": {
+      "codigo_distrito": "D01",
+      "material": "PLASTICO",
+      "peso_estimado_kg": 0
+    }
+  },
+  {
+    "pensamiento": "El servidor indicó que el peso debe ser mayor que cero; corrijo la estimación a 2.0 kg.",
+    "accion": "estimar_puntos_distritales",
+    "args": {
+      "codigo_distrito": "D01",
+      "material": "PLASTICO",
+      "peso_estimado_kg": 2.0
+    }
+  },
+  {
+    "pensamiento": "La estimación corregida es válida; propongo crear la solicitud de demostración con esos mismos 2 kg de plástico.",
+    "accion": "registrar_solicitud",
+    "args": {
+      "codigo_distrito": "D01",
+      "latitud": -16.4,
+      "longitud": -71.5,
+      "detalles": [
+        {
+          "material": "PLASTICO",
+          "peso_estimado_kg": 2.0
+        }
+      ],
+      "proveedor": "MAPA"
+    }
+  },
+  {
+    "pensamiento": "La solicitud fue aprobada, el servidor la creó solo en memoria y la estimación no acredita puntos; puedo resumir los resultados.",
+    "final": "Para el distrito sintético D01, la tarifa de demostración es 1 punto por kg y el horario es de 08:00 a 10:00. La estimación de 2 kg de PLASTICO dio 2 puntos, sin acreditarlos al saldo. Tras aprobación humana, se creó la solicitud de demostración demo-baa65482ed48400f9f244ad573505aaf, en estado PENDIENTE; la ubicación figura validada y aún sin revisión. El registro solo existe en memoria durante esta ejecución."
+  }
+]
