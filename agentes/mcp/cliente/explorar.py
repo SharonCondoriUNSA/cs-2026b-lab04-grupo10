@@ -1,6 +1,6 @@
 """Explora las primitivas MCP y ejecuta ejemplos locales de EcoRecicla.
 
-Ejecutar desde la raíz: python cliente/explorar.py
+Ejecutar desde la raíz: python -m agentes.mcp.cliente.explorar
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 if hasattr(sys.stdout, "reconfigure"):
@@ -34,7 +34,7 @@ async def imprimir_catalogo(cliente) -> None:
 async def main() -> None:
     parametros = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "servidor_mcp.ecorecicla_mcp"],
+        args=["-m", "agentes.mcp.servidor_mcp.ecorecicla_mcp"],
         cwd=ROOT,
     )
     async with Client(parametros) as cliente:

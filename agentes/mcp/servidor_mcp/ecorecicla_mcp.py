@@ -9,7 +9,10 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Annotated, TypedDict
+import sys
+from typing import Annotated
+
+from typing_extensions import TypedDict
 from uuid import uuid4
 
 from mcp.server import MCPServer
@@ -18,13 +21,16 @@ from mcp.types import EmbeddedResource, TextResourceContents, ToolAnnotations
 from pydantic import BaseModel, Field
 from mcp.server.mcpserver.prompts.base import Message, UserMessage
 
+ROOT = Path(__file__).resolve().parents[3]
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT))
+
 from fitness.distritos import CatalogoDistritos, ConsultaDistrital, configuraciones
 from src.puntos_beneficios.reglas import FabricaReglas
 from src.solicitudes.modelos import Detalle, Solicitud
 from src.solicitudes.prompts_json import MAX_ENTRADA, validar_texto
 from src.solicitudes.servicio import ServicioSolicitudes
 
-ROOT = Path(__file__).resolve().parents[1]
 ADR_DIR = (ROOT / "docs" / "architecture" / "adr").resolve()
 PROMPT_FILE = ROOT / "prompts" / "criterios" / "v3.1.txt"
 SCHEMA_FILE = ROOT / "prompts" / "criterios" / "esquema.json"
@@ -46,7 +52,7 @@ class DetalleEntrada(BaseModel):
     """Detalle de material recibido por registrar_solicitud."""
 
     material: str = Field(description="Material admitido: PLASTICO o PAPEL.")
-    peso_estimado_kg: float = Field(description="Peso decimal estimado, mayor que cero.")
+    peso_estimado_kg: float = Field(strict=True, description="Peso decimal estimado, mayor que cero.")
 
 
 class ConfiguracionDistritoSalida(TypedDict):
@@ -142,7 +148,7 @@ def consultar_configuracion_distrito(
 def estimar_puntos_distritales(
     codigo_distrito: Annotated[str, Field(description="Código de demostración D01–D12.")],
     material: Annotated[str, Field(description="Material admitido: PLASTICO o PAPEL.")],
-    peso_estimado_kg: Annotated[float, Field(description="Peso decimal finito estimado, mayor que cero.")],
+    peso_estimado_kg: Annotated[float, Field(strict=True, description="Peso decimal finito estimado, mayor que cero.")],
 ) -> EstimacionPuntosSalida:
     """Estima puntos con tarifa sintética; no acredita saldo ni crea solicitud."""
     config = _validar_distrito(codigo_distrito)
@@ -168,8 +174,8 @@ def estimar_puntos_distritales(
 @mcp.tool(annotations=SOLO_CREACION)
 def registrar_solicitud(
     codigo_distrito: Annotated[str, Field(description="Código de demostración D01–D12.")],
-    latitud: Annotated[float, Field(description="Latitud decimal entre -90 y 90.")],
-    longitud: Annotated[float, Field(description="Longitud decimal entre -180 y 180.")],
+    latitud: Annotated[float, Field(strict=True, description="Latitud decimal entre -90 y 90.")],
+    longitud: Annotated[float, Field(strict=True, description="Longitud decimal entre -180 y 180.")],
     detalles: Annotated[
         list[DetalleEntrada],
         Field(description="Entre 1 y 10 materiales; cada peso debe ser finito y mayor que cero."),
