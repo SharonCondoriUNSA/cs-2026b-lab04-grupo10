@@ -20,7 +20,7 @@ Se adopta transporte **stdio** para el ejercicio local. Las herramientas de cons
 | Consultar una decisión arquitectónica | Plantilla de recurso | `ecorecicla://adr/{numero}` | No | Contexto estable limitado a ADR existentes y con rechazo de traversal. |
 | Obtener criterios de aceptación para una historia | Prompt | `generar_criterios_aceptacion` | No | Plantilla del Lab09 invocada por el usuario; declara argumentos y no ejecuta un modelo en el servidor. |
 
-La tabla sugerida para EcoRecicla en la guía menciona `puntos_usuario` y `rutas_del_dia`. No se exponen con esos nombres porque en el caso implementado no hay consulta integrada de saldo por usuario ni módulo de rutas del día. El catálogo adapta la sugerencia a código verificable y a las limitaciones descritas arriba.
+La tabla sugerida para EcoRecicla en la guía menciona `puntos_usuario` y `rutas_del_dia`. No se exponen con esos nombres porque en el caso implementado el libro sintético y el filtro de rutas del Lab10 no consultan usuarios ni fechas. Se usa el prompt versionado del Lab09 y se exponen los materiales y la plantilla ADR como recursos. El catálogo adapta la sugerencia a código verificable y a las limitaciones descritas arriba.
 
 ## Herramientas
 
@@ -52,7 +52,7 @@ La tabla sugerida para EcoRecicla en la guía menciona `puntos_usuario` y `rutas
 |---|---|
 | Propósito | Crear una solicitud de recojo de demostración y devolver su estado inicial. |
 | Parámetros | `codigo_distrito`: string D01–D12; `latitud` y `longitud`: números decimales finitos dentro de −90..90 y −180..180; `detalles`: lista de 1 a 10 objetos `{material, peso_estimado_kg}`, con material `PLASTICO` o `PAPEL` y peso decimal finito mayor que cero; `proveedor`: enum `MAPA` o `GEO`, opcional, predeterminado `MAPA`. El límite de diez detalles es un límite de entrada del servidor MCP, no una regla de negocio existente. |
-| Validación | Rechaza parámetros mal formados, valores fuera de rango, distrito sin cobertura, solicitud duplicada o ubicación que el adaptador no pueda procesar. Devuelve un error accionable sin ocultar la causa. |
+| Validación | Rechaza parámetros mal formados, valores fuera de rango, distrito sin cobertura, o parámetros de ubicación inválidos. Si el adaptador no confirma unas coordenadas válidas, se conserva el resultado del dominio y se señala la revisión de ubicación. El servidor genera un ID nuevo en cada registro. |
 | Resultado | Objeto estructurado: `id` (generado por el servidor), `estado`, `ubicacion_validada` y `revision_ubicacion`. El estado inicial esperado es `PENDIENTE`. |
 | Efectos | Crea una solicitud en `RepositorioMemoria` y publica los eventos internos que ya produce el servicio. No llama a servicios externos reales: los adaptadores predeterminados son simulados. |
 | Correspondencia en el repo | `src.solicitudes.servicio.ServicioSolicitudes.solicitar_recojo`, `src.solicitudes.modelos.Solicitud` y `RepositorioMemoria`. El servidor debe invocar el servicio de dominio, sin duplicar sus validaciones ni su lógica. |
@@ -81,7 +81,7 @@ Esta primitiva entrega mensajes del prompt; no ejecuta un modelo ni realiza llam
 ## Capacidades que no se exponen
 
 - `puntos_usuario`: el repositorio no contiene un libro de cuentas de usuario que permita consultar saldos reales; la estimación no equivale a una acreditación.
-- `rutas_del_dia`: no se encontró un módulo implementado de rutas del día en el caso EcoRecicla.
+- `rutas_del_dia`: la función `preparar_ruta` de `src/lab10/operaciones.py` filtra una lista entregada por el llamador; no consulta rutas por fecha.
 - Operaciones para editar, cancelar, borrar o acreditar: no forman parte del contrato MCP de este entregable y ampliarían la superficie de escritura.
 
 ## Resumen de efectos

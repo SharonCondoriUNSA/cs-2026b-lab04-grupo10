@@ -1,6 +1,6 @@
 # Evidencias de MCP Inspector — E3
 
-Las capturas se obtuvieron con MCP Inspector v2.17.0, conectado por `stdio` al servidor de EcoRecicla AQP (`python -m servidor_mcp.ecorecicla_mcp`) y configurado en modo moderno del protocolo MCP `2026-07-28`. El historial de la conexión muestra las operaciones del servidor sin el saludo `initialize` de la versión anterior del protocolo. Los datos mostrados son sintéticos y el registro de solicitudes del prototipo se mantiene en memoria.
+Las capturas se obtuvieron con MCP Inspector v2.17.0, conectado por `stdio` al servidor de EcoRecicla AQP (en la captura, `python -m servidor_mcp.ecorecicla_mcp`; desde la raíz actual, `python -m agentes.mcp.servidor_mcp.ecorecicla_mcp`) y configurado en modo moderno del protocolo MCP `2026-07-28`. El historial de la conexión muestra las operaciones del servidor sin el saludo `initialize` de la versión anterior del protocolo. Los datos mostrados son sintéticos y el registro de solicitudes del prototipo se mantiene en memoria.
 
 ## 1. Catálogo de herramientas
 
@@ -25,7 +25,7 @@ Se repitió la llamada con `codigo_distrito = D99`. El servidor rechazó el valo
 Desde la raíz del repositorio:
 
 ```bash
-python -m pytest pruebas/test_servidor_mcp.py -q
+python -m pytest agentes/mcp/pruebas/test_servidor_mcp.py -q
 ```
 
-La suite de E3 contiene 13 pruebas de contrato para catálogo, anotaciones, esquemas, entradas válidas e inválidas, salida estructurada, recursos y bloqueo de traversal. Se ejecuta en proceso contra el servidor local; no llama a un LLM ni a servicios externos.
+La suite de E3 contiene 14 pruebas de contrato para catálogo, anotaciones, esquemas, entradas válidas e inválidas, salida estructurada, recursos y bloqueo de traversal. Se ejecuta en proceso contra el servidor local; no llama a un LLM ni a servicios externos.

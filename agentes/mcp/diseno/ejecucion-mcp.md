@@ -16,10 +16,10 @@ python -m pip install -r requirements-lab11.txt
 Desde la raíz del repositorio, ejecutar:
 
 ```powershell
-python cliente/explorar.py
+python -m agentes.mcp.cliente.explorar
 ```
 
-El cliente inicia `servidor_mcp.ecorecicla_mcp` como subproceso con transporte stdio. Lista herramientas, recursos, plantilla ADR y prompt; consulta D01, calcula una estimación, crea una solicitud de demostración en memoria, obtiene el prompt de Lab09 junto con su esquema JSON, lee el ADR-010 y muestra errores de entrada accionables.
+El cliente inicia `agentes.mcp.servidor_mcp.ecorecicla_mcp` como subproceso con transporte stdio. Lista herramientas, recursos, plantilla ADR y prompt; consulta D01, calcula una estimación, crea una solicitud de demostración en memoria, obtiene el prompt de Lab09 junto con su esquema JSON, lee el ADR-010 y muestra errores de entrada accionables.
 
 Los valores de distritos, horarios y tarifas son sintéticos. La solicitud, el repositorio y los adaptadores existen solo durante el proceso y no hacen llamadas de red. El prompt se devuelve renderizado; no se invoca ningún modelo.
 

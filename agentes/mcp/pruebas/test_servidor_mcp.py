@@ -5,7 +5,7 @@ from functools import wraps
 
 from mcp import Client, MCPError
 
-from servidor_mcp.ecorecicla_mcp import mcp
+from agentes.mcp.servidor_mcp.ecorecicla_mcp import mcp
 
 
 def con_cliente_mcp(funcion):
@@ -125,6 +125,26 @@ class ContratoServidorMCPTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertTrue(respuesta.is_error)
         self.assertIn("PLASTICO o PAPEL", respuesta.content[0].text)
+
+    @con_cliente_mcp
+    async def test_numeros_json_rechazan_booleanos_y_texto(self):
+        estimacion = {"codigo_distrito": "D01", "material": "PAPEL"}
+        solicitud = {
+            "codigo_distrito": "D01", "latitud": -16.4, "longitud": -71.5,
+            "detalles": [{"material": "PAPEL", "peso_estimado_kg": 2}],
+        }
+        for valor in (True, "2"):
+            casos = [
+                ("estimar_puntos_distritales", dict(estimacion, peso_estimado_kg=valor), "peso_estimado_kg"),
+                ("registrar_solicitud", dict(solicitud, latitud=valor), "latitud"),
+                ("registrar_solicitud", dict(solicitud, longitud=valor), "longitud"),
+                ("registrar_solicitud", dict(solicitud, detalles=[{"material": "PAPEL", "peso_estimado_kg": valor}]), "peso_estimado_kg"),
+            ]
+            for herramienta, argumentos, campo in casos:
+                with self.subTest(valor=valor, herramienta=herramienta, campo=campo):
+                    resultado = await self.cliente_mcp.call_tool(herramienta, argumentos)
+                    self.assertTrue(resultado.is_error)
+                    self.assertIn(campo, resultado.content[0].text)
 
     @con_cliente_mcp
     async def test_recurso_fijo_publica_materiales_y_aviso_de_tarifas(self):
