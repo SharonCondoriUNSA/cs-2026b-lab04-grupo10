@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "id": "pythonEcoRecicla",
+      "type": "promptString",
+      "description": "Ruta al intérprete de Python con las dependencias del Lab11",
+      "default": "python"
+    }
+  ],
+  "servers": {
+    "ecorecicla": {
+      "type": "stdio",
+      "command": "${input:pythonEcoRecicla}",
+      "args": [
+        "-m",
+        "agentes.mcp.servidor_mcp.ecorecicla_mcp"
+      ],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
