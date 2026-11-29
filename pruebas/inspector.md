@@ -1,10 +1,10 @@
 # Evidencias de MCP Inspector — E3
 
-Las capturas se obtuvieron con MCP Inspector v1.0.0 conectado por `stdio` al servidor local de EcoRecicla AQP (`python -m servidor_mcp.ecorecicla_mcp`). Los datos mostrados son sintéticos y el registro de solicitudes del prototipo se mantiene en memoria.
+Las capturas se obtuvieron con MCP Inspector v2.17.0, conectado por `stdio` al servidor de EcoRecicla AQP (`python -m servidor_mcp.ecorecicla_mcp`) y configurado en modo moderno del protocolo MCP `2026-07-28`. El historial de la conexión muestra las operaciones del servidor sin el saludo `initialize` de la versión anterior del protocolo. Los datos mostrados son sintéticos y el registro de solicitudes del prototipo se mantiene en memoria.
 
 ## 1. Catálogo de herramientas
 
-La vista muestra las tres herramientas anunciadas por el servidor y sus descripciones: `consultar_configuracion_distrito`, `estimar_puntos_distritales` y `registrar_solicitud`. Las dos primeras son de consulta; la última crea una solicitud de demostración en memoria.
+La vista muestra el catálogo del servidor sin ejecutar una herramienta: `consultar_configuracion_distrito`, `estimar_puntos_distritales` y `registrar_solicitud`, junto con la descripción de la herramienta seleccionada. Las dos primeras son de consulta; la última crea una solicitud de demostración en memoria.
 
 ![Catálogo de herramientas MCP](evidencias/inspector/01-catalogo.png)
 
