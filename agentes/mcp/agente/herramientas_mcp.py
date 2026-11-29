@@ -104,7 +104,7 @@ class HerramientasMCP:
         estructurado = resultado.structured_content
         if estructurado is not None:
             return json.dumps(estructurado, ensure_ascii=False, indent=2)
-        return "\n".join(textos) or "La herramienta terminó sin contenido." 
+        return "\n".join(textos) or "La herramienta terminó sin contenido."
 
     def cerrar(self) -> None:
         """Cierra la sesión y el hilo de asyncio de manera ordenada."""

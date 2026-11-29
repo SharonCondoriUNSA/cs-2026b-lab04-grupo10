@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from agente.aprobacion_mcp import aprobar_escritura_mcp
+from agentes.mcp.agente.aprobacion_mcp import aprobar_escritura_mcp
 from agente.politica import Decision
 
 

@@ -17,20 +17,20 @@ Las coordenadas `(-16.4, -71.5)` son datos de demostración. `MAPA` usa el adapt
 
 ## Adaptador, política y trazabilidad
 
-- `agentes/agente/herramientas_mcp.py` descubre el catálogo MCP y adapta llamadas síncronas del agente a `Client` del SDK oficial.
-- `agentes/agente/politica_mcp.py` permite únicamente herramientas descubiertas y deriva la escritura de las anotaciones MCP. `registrar_solicitud` requiere aprobación humana.
-- `agentes/agente/aprobacion_mcp.py` muestra la herramienta y sus argumentos y falla de forma segura ante una respuesta ausente o inválida.
-- `cliente/espia.py` reenvía stdio y conserva los mensajes JSON-RPC sin escribir diagnósticos en stdout.
+- `agentes/mcp/agente/herramientas_mcp.py` descubre el catálogo MCP y adapta llamadas síncronas del agente a `Client` del SDK oficial.
+- `agentes/mcp/agente/politica_mcp.py` permite únicamente herramientas descubiertas y deriva la escritura de las anotaciones MCP. `registrar_solicitud` requiere aprobación humana.
+- `agentes/mcp/agente/aprobacion_mcp.py` muestra la herramienta y sus argumentos y falla de forma segura ante una respuesta ausente o inválida.
+- `agentes/mcp/cliente/espia.py` reenvía stdio y conserva los mensajes JSON-RPC sin escribir diagnósticos en stdout.
 - El núcleo `agentes/agente/nucleo.py` se reutilizó sin cambios.
 
 La ejecución usó `ModeloInteractivo`; GPT apoyó las decisiones JSON ingresadas en la consola interactiva. No se configuró ni invocó un proveedor LLM desde el programa.
 
 ## Evidencias generadas
 
-- `agentes/trayectorias/e4-consulta-distrito.json`: cinco decisiones, incluida la respuesta final.
-- `agentes/trazas/e4-agente-mcp.jsonl`: objetivo, cuatro acciones y respuesta final del agente.
-- `agentes/trazas/e4-mcp-trafico.jsonl`: mensajes JSON-RPC cliente-servidor y servidor-cliente, incluida la llamada fallida y su corrección.
-- `agentes/trazas/e4-aprobaciones.jsonl`: argumentos y decisión humana para la escritura.
+- `agentes/mcp/trayectorias/e4-consulta-distrito.json`: cinco decisiones, incluida la respuesta final.
+- `agentes/mcp/trazas/e4-agente-mcp.jsonl`: objetivo, cuatro acciones y respuesta final del agente.
+- `agentes/mcp/trazas/e4-mcp-trafico.jsonl`: mensajes JSON-RPC cliente-servidor y servidor-cliente, incluida la llamada fallida y su corrección.
+- `agentes/mcp/trazas/e4-aprobaciones.jsonl`: argumentos y decisión humana para la escritura.
 
 La guía no pide una imagen para E4. La traza de protocolo queda disponible para generar el diagrama de secuencia del E6.
 
@@ -39,7 +39,9 @@ La guía no pide una imagen para E4. La traza de protocolo queda disponible para
 Desde la raíz del repositorio, con las dependencias de Lab11 instaladas:
 
 ```powershell
-.venv-e5-temp\Scripts\python.exe agentes\ejecutar_e4_mcp.py
+python -m agentes.mcp.ejecutar_e4_mcp
 ```
+
+Cada ejecución guarda sus cuatro registros en un directorio temporal nuevo cuya ruta se imprime en consola. Para conservarlos en otra ubicación, añade `--salida ruta/nueva`. Las evidencias de la sesión original se conservan arriba.
 
 La ejecución es interactiva: copiar cada objetivo/observación al asistente, pegar una decisión JSON de una línea y responder `s` o `n` a la solicitud de aprobación humana.
