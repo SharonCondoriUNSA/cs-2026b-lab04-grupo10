@@ -49,10 +49,10 @@ _ADR_FILES = {
 
 
 class DetalleEntrada(BaseModel):
-    """Detalle de material recibido por registrar_solicitud."""
+    """Material y peso de una solicitud."""
 
-    material: str = Field(description="Material admitido: PLASTICO o PAPEL.")
-    peso_estimado_kg: float = Field(strict=True, description="Peso decimal estimado, mayor que cero.")
+    material: str = Field(description="PLASTICO o PAPEL.")
+    peso_estimado_kg: float = Field(strict=True, description="kg positivos.")
 
 
 class ConfiguracionDistritoSalida(TypedDict):
@@ -127,12 +127,9 @@ def _decimal_finito(valor: object, nombre: str) -> Decimal:
 
 @mcp.tool(annotations=SOLO_LECTURA)
 def consultar_configuracion_distrito(
-    codigo_distrito: Annotated[str, Field(description="Código de demostración D01–D12.")],
+    codigo_distrito: Annotated[str, Field(description="Distrito sintético D01–D12.")],
 ) -> ConfiguracionDistritoSalida:
-    """Consulta la tarifa y el horario sintéticos de un distrito D01–D12.
-
-    Los valores son fixtures del prototipo de Lab08; no son datos oficiales.
-    """
+    """Consulta tarifa y horario sintéticos de D01–D12; datos no oficiales."""
     config = _validar_distrito(codigo_distrito)
     return {
         "codigo_distrito": config.distrito,
@@ -146,11 +143,11 @@ def consultar_configuracion_distrito(
 
 @mcp.tool(annotations=SOLO_LECTURA)
 def estimar_puntos_distritales(
-    codigo_distrito: Annotated[str, Field(description="Código de demostración D01–D12.")],
-    material: Annotated[str, Field(description="Material admitido: PLASTICO o PAPEL.")],
-    peso_estimado_kg: Annotated[float, Field(strict=True, description="Peso decimal finito estimado, mayor que cero.")],
+    codigo_distrito: Annotated[str, Field(description="Distrito sintético D01–D12.")],
+    material: Annotated[str, Field(description="PLASTICO o PAPEL.")],
+    peso_estimado_kg: Annotated[float, Field(strict=True, description="kg positivos y finitos.")],
 ) -> EstimacionPuntosSalida:
-    """Estima puntos con tarifa sintética; no acredita saldo ni crea solicitud."""
+    """Estima puntos sin acreditarlos; no crea solicitud."""
     config = _validar_distrito(codigo_distrito)
     if material not in {"PLASTICO", "PAPEL"}:
         raise ToolError("material debe ser PLASTICO o PAPEL.")
@@ -173,16 +170,16 @@ def estimar_puntos_distritales(
 
 @mcp.tool(annotations=SOLO_CREACION)
 def registrar_solicitud(
-    codigo_distrito: Annotated[str, Field(description="Código de demostración D01–D12.")],
-    latitud: Annotated[float, Field(strict=True, description="Latitud decimal entre -90 y 90.")],
-    longitud: Annotated[float, Field(strict=True, description="Longitud decimal entre -180 y 180.")],
+    codigo_distrito: Annotated[str, Field(description="Distrito sintético D01–D12.")],
+    latitud: Annotated[float, Field(strict=True, description="-90 a 90.")],
+    longitud: Annotated[float, Field(strict=True, description="-180 a 180.")],
     detalles: Annotated[
         list[DetalleEntrada],
-        Field(description="Entre 1 y 10 materiales; cada peso debe ser finito y mayor que cero."),
+        Field(description="1 a 10 materiales con peso positivo finito."),
     ],
-    proveedor: Annotated[str, Field(description="Adaptador local: MAPA o GEO.")] = "MAPA",
+    proveedor: Annotated[str, Field(description="MAPA o GEO; adaptadores locales.")] = "MAPA",
 ) -> SolicitudCreadaSalida:
-    """Crea una solicitud de demostración en memoria; no edita ni elimina datos."""
+    """Crea solicitud de demostración en memoria; pedir aprobación antes de llamar."""
     _validar_distrito(codigo_distrito)
     if proveedor not in {"MAPA", "GEO"}:
         raise ToolError("proveedor debe ser MAPA o GEO.")
