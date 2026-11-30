@@ -370,3 +370,48 @@ La variante coordinada usó más pasos y contexto que el agente único para el i
 ### Cierre y versión
 
 El ADR y esta documentación quedan sujetos a revisión del equipo en el Pull Request de E8. La etiqueta `v1.0-agentes` debe crearse sobre el commit final de `main` después de integrar los entregables revisados.
+
+## Servidor MCP (Lab 11)
+
+EcoRecicla AQP expone un servidor MCP local para el agente del Lab10 y para VS Code con Copilot. Usa **stdio** y datos de demostración: las tarifas y franjas D01–D12 son sintéticas, y las solicitudes creadas viven solo en memoria. La decisión y sus límites están en [ADR-011](docs/architecture/adr/011-exposicion-mcp.md).
+
+| Primitiva | Nombre o URI | Efecto |
+|---|---|---|
+| Herramienta | `consultar_configuracion_distrito` | Consulta tarifa y horario sintéticos. |
+| Herramienta | `estimar_puntos_distritales` | Estima puntos; no acredita saldo. |
+| Herramienta | `registrar_solicitud` | Única escritura: crea una solicitud de prueba en memoria, previa aprobación en el host o agente. |
+| Recurso | `ecorecicla://reglas/materiales` | Consulta materiales admitidos. |
+| Plantilla de recurso | `ecorecicla://adr/{numero}` | Lee un ADR existente de tres dígitos. |
+| Prompt | `generar_criterios_aceptacion` | Prepara mensajes para una historia; no invoca por sí mismo un modelo. |
+
+### Conexión a un host
+
+1. Instalar `requirements-lab11.txt` en un entorno Python 3.12 accesible desde el repositorio. En la configuración versionada de VS Code, [`.vscode/mcp.json`](.vscode/mcp.json), el comando apunta al entorno `.lab11-venv` situado junto a la carpeta del repositorio. Si se usa otra ubicación, ajustar solo la ruta del intérprete en el host.
+2. Abrir la raíz del repositorio en VS Code y arrancar `ecorecicla` desde **MCP: List Servers**. El comando del servidor es `python -m agentes.mcp.servidor_mcp.ecorecicla_mcp` con esta raíz como directorio de trabajo. [`.mcp.json`](.mcp.json) conserva la configuración alternativa del cliente usada en E5.
+3. En Copilot, habilitar las herramientas del servidor y realizar consultas. Para el prompt, escribir `/mcp.ecorecicla.generar_criterios_aceptacion` y completar sus argumentos. Revisar y aprobar expresamente los argumentos antes de llamar a `registrar_solicitud`.
+
+Las [cinco consultas observadas en el host](agentes/mcp/uso-en-host.md) registran resultado y permisos. La traza de E4 negoció el protocolo `2026-07-28`; otros hosts pueden negociar otra versión, por lo que se debe comprobar la conexión. El [catálogo y sus contratos](agentes/mcp/diseno/catalogo-mcp.md) explican los datos y límites de cada primitiva.
+
+### Secuencia y verificaciones
+
+El siguiente diagrama resume los mensajes de la [traza JSON-RPC de E4](agentes/mcp/trazas/e4-mcp-trafico.jsonl). La [fuente Mermaid generada](agentes/mcp/metricas/e6-secuencia.mmd) y las [métricas de E6](agentes/mcp/metricas.md) permiten revisar mensajes, bytes reconstruidos, latencia y costo aproximado del catálogo.
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente MCP
+    participant S as Servidor MCP
+    C->>S: server/discover
+    S-->>C: capacidades
+    C->>S: tools/list
+    S-->>C: catálogo
+    C->>S: consultar_configuracion_distrito D01
+    S-->>C: tarifa y horario sintéticos
+    C->>S: estimar_puntos_distritales 0 kg
+    S-->>C: error de peso
+    C->>S: estimar_puntos_distritales 2 kg
+    S-->>C: 2 puntos estimados
+    C->>S: registrar_solicitud
+    S-->>C: estado PENDIENTE
+```
+
+La [auditoría E7](agentes/mcp/seguridad.md) y su [bitácora](agentes/mcp/bitacora-ia.md) documentan los controles y límites. Para verificar el servidor y el auditor desde la raíz: `python -m pytest agentes/mcp/pruebas -q`. La etiqueta `v1.1-mcp` corresponde al commit final de `main` después de integrar y revisar los PR; esta rama aún no representa esa versión publicada.
