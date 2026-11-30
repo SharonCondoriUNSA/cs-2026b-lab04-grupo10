@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "ecorecicla": {
+      "type": "stdio",
+      "command": "../.lab11-venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "agentes.mcp.servidor_mcp.ecorecicla_mcp"
+      ],
+      "tools": [
+        "consultar_configuracion_distrito",
+        "estimar_puntos_distritales",
+        "registrar_solicitud"
+      ]
+    }
+  }
+}

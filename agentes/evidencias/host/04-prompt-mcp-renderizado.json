@@ -1,0 +1,16 @@
+{
+  "cliente": "MCP Python SDK Client",
+  "prompt": "generar_criterios_aceptacion",
+  "argumentos": {
+    "historia_id": "HU-E5",
+    "historia": "Como vecina, quiero solicitar un recojo para reciclar papel"
+  },
+  "prompts_anunciados_por_servidor": [
+    "generar_criterios_aceptacion"
+  ],
+  "contenido_recuperado": true,
+  "sha256_contenido_renderizado": "6fbfc0b2475c9742d5e8b542cb065b46cdebd30ab384fd624268a87681ebc2c9",
+  "esquema_uri": "ecorecicla://prompts/criterios/esquema",
+  "esquema_json_valido": true,
+  "nota": "Se omite el texto del prompt y su marcador interno; este archivo conserva únicamente metadatos de la recuperación MCP."
+}

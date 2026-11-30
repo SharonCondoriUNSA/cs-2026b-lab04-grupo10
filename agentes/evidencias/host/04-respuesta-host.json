@@ -1,0 +1,20 @@
+{
+  "procedencia": {
+    "fecha": "2026-11-29",
+    "asistente": "Asistente conversacional del host MCP",
+    "prompt_mcp": "generar_criterios_aceptacion",
+    "prompt_recuperado_por": "MCP Python SDK Client",
+    "modo_de_respuesta": "El contenido del Prompt recuperado del servidor se envió al asistente como mensaje y generó esta respuesta. El host no invocó prompts/get directamente.",
+    "metadatos_prompt": "04-prompt-mcp-renderizado.json"
+  },
+  "respuesta": {
+    "historia_id": "HU-E5",
+    "invest_ok": false,
+    "preguntas": [
+      "¿Qué datos debe proporcionar la vecina para solicitar el recojo, además de indicar que reciclará papel?",
+      "¿Qué resultado debe ver la vecina cuando la solicitud se recibe correctamente? ¿Y qué debe ocurrir si no se puede recibir?",
+      "¿La solicitud debe ser exclusivamente para papel, o puede incluir otros materiales?"
+    ],
+    "escenarios": []
+  }
+}

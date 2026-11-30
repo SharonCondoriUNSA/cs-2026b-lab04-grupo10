@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "ecorecicla": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/../.lab11-venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "agentes.mcp.servidor_mcp.ecorecicla_mcp"
+      ],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
