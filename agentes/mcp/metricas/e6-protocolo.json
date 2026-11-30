@@ -1,0 +1,105 @@
+{
+  "fuente": "trazas/e4-mcp-trafico.jsonl",
+  "mensajes": {
+    "cliente->servidor": 6,
+    "servidor->cliente": 6,
+    "total": 12
+  },
+  "bytes_json_rpc_reconstruidos": {
+    "cliente->servidor": 1946,
+    "servidor->cliente": 7443,
+    "total": 9389
+  },
+  "latencia_ms_por_metodo": {
+    "server/discover": {
+      "muestras": 1,
+      "valores": [
+        2343.0
+      ],
+      "media": 2343.0
+    },
+    "tools/list": {
+      "muestras": 1,
+      "valores": [
+        10.0
+      ],
+      "media": 10.0
+    },
+    "tools/call:consultar_configuracion_distrito": {
+      "muestras": 1,
+      "valores": [
+        8.0
+      ],
+      "media": 8.0
+    },
+    "tools/call:estimar_puntos_distritales": {
+      "muestras": 2,
+      "valores": [
+        31.0,
+        33.0
+      ],
+      "media": 32.0
+    },
+    "tools/call:registrar_solicitud": {
+      "muestras": 1,
+      "valores": [
+        12.0
+      ],
+      "media": 12.0
+    }
+  },
+  "llamadas_herramienta": [
+    {
+      "herramienta": "consultar_configuracion_distrito",
+      "id": 3
+    },
+    {
+      "herramienta": "estimar_puntos_distritales",
+      "id": 4
+    },
+    {
+      "herramienta": "estimar_puntos_distritales",
+      "id": 5
+    },
+    {
+      "herramienta": "registrar_solicitud",
+      "id": 6
+    }
+  ],
+  "catalogo": {
+    "alcance": "Array tools de tools/list, JSON compacto UTF-8; no incluye envoltura JSON-RPC",
+    "herramientas": [
+      "consultar_configuracion_distrito",
+      "estimar_puntos_distritales",
+      "registrar_solicitud"
+    ],
+    "antes_bytes": 4088,
+    "despues_bytes": 3799,
+    "reduccion_bytes": 289,
+    "reduccion_porcentaje": 7.07,
+    "tokens_catalogo_estimados": {
+      "metodo": "aproximación bytes UTF-8 / 4, no conteo de un tokenizador de modelo",
+      "antes": 1022,
+      "despues": 950
+    }
+  },
+  "repeticion_optimizada": {
+    "tipo": "repetición con decisiones de E4 alimentadas manualmente; no selección autónoma nueva",
+    "herramientas_invocadas": [
+      "consultar_configuracion_distrito",
+      "estimar_puntos_distritales",
+      "estimar_puntos_distritales",
+      "registrar_solicitud"
+    ],
+    "errores_en_orden": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "aprobacion_escritura": "aprobada",
+    "origen_aprobacion_repeticion": "entrada s suministrada por el guion de repetición",
+    "estado_registro": "PENDIENTE",
+    "trayectoria_reproducida": true
+  }
+}
