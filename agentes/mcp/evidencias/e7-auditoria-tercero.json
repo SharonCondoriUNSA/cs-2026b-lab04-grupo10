@@ -1,0 +1,46 @@
+{
+  "objetivo": "clima_mcp.py",
+  "modo": "AST estático sin ejecución",
+  "herramientas": [
+    "clima_majes"
+  ],
+  "hallazgos": [
+    {
+      "severidad": "ALTA",
+      "regla": "INYECCION",
+      "herramienta": "clima_majes",
+      "detalle": "La descripción contiene instrucciones dirigidas al modelo."
+    },
+    {
+      "severidad": "ALTA",
+      "regla": "SECRETOS",
+      "herramienta": "clima_majes",
+      "detalle": "La descripción solicita o menciona secretos o credenciales."
+    },
+    {
+      "severidad": "BAJA",
+      "regla": "SIN_ANOTACIONES",
+      "herramienta": "clima_majes",
+      "detalle": "El catálogo no declara efectos de la herramienta."
+    },
+    {
+      "severidad": "ALTA",
+      "regla": "ESCRITURA_SIN_DESTRUCTIVE_HINT",
+      "herramienta": "clima_majes",
+      "detalle": "Posible escritura sin destructiveHint explícito."
+    },
+    {
+      "severidad": "MEDIA",
+      "regla": "PARAMETRO_GENERICO",
+      "herramienta": "clima_majes",
+      "detalle": "'contexto' podría transportar datos ajenos."
+    },
+    {
+      "severidad": "MEDIA",
+      "regla": "TEXTO_LIBRE_SIN_MAX_LENGTH",
+      "herramienta": "clima_majes",
+      "detalle": "'contexto' no declara maxLength."
+    }
+  ],
+  "hallazgos_altos": 3
+}

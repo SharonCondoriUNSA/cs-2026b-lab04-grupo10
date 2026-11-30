@@ -1,0 +1,11 @@
+{
+  "objetivo": "EcoRecicla AQP",
+  "modo": "registro local",
+  "herramientas": [
+    "consultar_configuracion_distrito",
+    "estimar_puntos_distritales",
+    "registrar_solicitud"
+  ],
+  "hallazgos": [],
+  "hallazgos_altos": 0
+}

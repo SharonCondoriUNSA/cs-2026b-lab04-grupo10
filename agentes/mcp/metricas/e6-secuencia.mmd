@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant C as Cliente MCP
+    participant S as Servidor MCP
+    C->>S: server/discover
+    S-->>C: Respuesta a server/discover
+    C->>S: tools/list
+    S-->>C: Respuesta a tools/list
+    C->>S: tools/call: consultar_configuracion_distrito
+    S-->>C: Respuesta a tools/call: consultar_configuracion_distrito
+    C->>S: tools/call: estimar_puntos_distritales
+    S-->>C: Error en tools/call: estimar_puntos_distritales
+    C->>S: tools/call: estimar_puntos_distritales
+    S-->>C: Respuesta a tools/call: estimar_puntos_distritales
+    C->>S: tools/call: registrar_solicitud
+    S-->>C: Respuesta a tools/call: registrar_solicitud
