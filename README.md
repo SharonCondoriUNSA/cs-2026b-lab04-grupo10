@@ -414,4 +414,4 @@ sequenceDiagram
     S-->>C: estado PENDIENTE
 ```
 
-La [auditoría E7](agentes/mcp/seguridad.md) y su [bitácora](agentes/mcp/bitacora-ia.md) documentan los controles y límites. Para verificar el servidor y el auditor desde la raíz: `python -m pytest agentes/mcp/pruebas -q`. La etiqueta `v1.1-mcp` corresponde al commit final de `main` después de integrar y revisar los PR; esta rama aún no representa esa versión publicada.
+La [auditoría E7](agentes/mcp/seguridad.md) y su [bitácora](agentes/mcp/bitacora-ia.md) documentan los controles y límites. Para verificar el servidor y el auditor desde la raíz: `python -m pytest agentes/mcp/pruebas -q`. La etiqueta `v1.1-mcp` corresponde al commit final de `main` después de integrar y revisar los PR.
